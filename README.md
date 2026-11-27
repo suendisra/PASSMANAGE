@@ -1,7 +1,7 @@
-# PASSGEN 1.6.1
+# PASSMANAGE 1.6.1
 
 ### About
-> Simple randomized-password generator application under Win32.
+> Simple randomized-password generator and password manager application under Win32.
 
 ### Output
 > This is a Win32 executable (.exe)

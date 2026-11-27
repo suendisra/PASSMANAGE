@@ -1,9 +1,11 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
-// Used by C:\PROJECTS\PASSGEN\PASSGEN.rc
+// Used by C:\PROJECTS\PASSMANAGE\PASSMANAGE.rc
 //
 #define IDD_PASSGEN                     101
+#define IDD_PASSMANAGE                  101
 #define IDI_PASSGEN                     102
+#define IDI_PASSMANAGE                  102
 #define IDS_TRACE_ENTER                 104
 #define IDS_TRACE_EXIT                  105
 #define IDS_FILE_OPENED                 106
@@ -35,6 +37,10 @@
 #define IDC_PASS_SPIN                   1006
 #define IDC_PASS_LEN                    1007
 #define IDC_PASS_LIST                   1008
+#define IDC_MANAGE_GROUP                1009
+#define IDC_CONFIG                      1010
+#define IDC_MANAGE                      1011
+#define IDC_MANAGE_LIST                 1011
 
 // Next default values for new objects
 // 
@@ -42,7 +48,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        105
 #define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1009
+#define _APS_NEXT_CONTROL_VALUE         1012
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

@@ -15,14 +15,15 @@
 #include <util-std.h>
 #include <util-str.h>
 
-#include <win-std.h>
+#include <win-lvc.h>
 
 #include "resource.h"
 
 #define APP_COPYRIGHT   L"2026"
 #define APP_FILE        L"pg.dat"
 #define APP_LOG         L"pg-log.txt"
-#define APP_TITLE       L"PASSGEN"
+#define APP_PAD         10
+#define APP_TITLE       L"PASSMANAGE"
 #define APP_VERSION     L"1.6.1"
 
 // bring in appropriate version of library
@@ -71,14 +72,6 @@ void DrawPasswords(const HWND hwnd);
   @param[in]    grabconfig if true, grabs current configuration in dialog
 */
 void GenPasswords(const BOOL grabconfig);
-
-/**
-  @fn               BOOL Logging(const BOOL load)
-  @brief            initializes or stops logging API for the application
-  @param[in]        load if TRUE, initializes; if FALSE, terminates
-  @return           TRUE if successfully started/stopped
-*/
-BOOL Logging(const BOOL load);
 
 /**
   @fn           void ResetDialog(void)

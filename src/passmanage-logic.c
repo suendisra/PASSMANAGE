@@ -1,8 +1,8 @@
 /**
-  @file     passgen-logic.c
+  @file     passmanage-logic.c
   @brief    Source file for PASSGEN application
 */
-#include "passgen.h"
+#include "passmanage.h"
 
 #define CLIPBOARD_ERROR         L"Unable to copy the selected item to the clipboard at the moment."
 #define CLIPBOARD_SUCCESS       L"The selected item has been copied to the clipboard."
@@ -196,35 +196,6 @@ void GenPasswords(const BOOL grabconfig)
     LTRACE(logger, IDS_TRACE_EXIT, L"GenPasswords()");
 }
 
-/* start up or shut down logging capabilites */
-BOOL Logging(const BOOL load)
-{
-    wchar_t path[STR_PATH] = {0};
-    BOOL    success = FALSE;
-
-    if(load)
-    {
-        // identify the path to log all application textual logs
-        if(FolderApp(path, sizeof(path), L"%s", APP_LOG))
-        {
-            // create the logging object
-            if(Log(path, &logger))
-            {
-                // pass the logging object to all DLLs which need it
-                UtilLogger(logger);
-                GphLogger(logger);
-                WinLogger(logger);
-                success = TRUE;
-            }
-        }
-    }else{
-        // stop the logging process and perform cleanup
-        success = LogKill(&logger);
-    }
-
-    return(success);
-}
-
 /* revert dialog settings to default, regenerate passwords */
 void ResetDialog(const HWND hwnd)
 {
@@ -306,6 +277,16 @@ void SetupDialog(void)
     ButtonCheck(wnd.handl, IDC_CHAR_LOCK, app.locked);
     Enable(wnd.handl, IDC_CHAR_SET, !app.locked);
 
+    // configure the listview control
+    ListView(wnd.handl, IDC_MANAGE_LIST);
+    long cx = 500;
+    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Item", cx);
+    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Username", cx);
+    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Password", cx);
+    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Site", cx);
+    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Note", cx);
+    //ListViewRow(wnd.handl, IDC_MANAGE_LIST, L"Test", L"suendisra", L"abc123", L"www.sesamestreet.com", L"N/A");
+
     LTRACE(logger, IDS_TRACE_EXIT, L"SetupDialog()");
 }
 
@@ -313,7 +294,6 @@ void SetupDialog(void)
 BOOL SetupGDI(void)
 {
     QUAD    dims = {0};
-    QUAD    ctrl = {0};
     long    c = 0;
 
     BOOL    success = FALSE;
@@ -321,13 +301,10 @@ BOOL SetupGDI(void)
     LTRACE(logger, IDS_TRACE_ENTER, L"SetupGDI()");
 
     // adjust dialog client dimensions for password list
-    if(Dims(wnd.handl, IDC_CONTROL_GROUP, &ctrl, NULL))
+    if(Dims(wnd.handl, IDC_PASS_LIST, &dims, NULL))
     {
-        // calculate the area needed to display the list, don't forget to cut off the title bar
-        Quad(ctrl.x1, wnd.client.y1, ctrl.x2, (wnd.client.y2 - ctrl.cy - (wnd.bounds.cy - wnd.client.cy)), &dims);
-        Quad(0, 0, dims.cx, dims.cy, &dims);
-
         // stand up the graphics
+        Quad(0, 0, dims.cx, dims.cy, &dims);
         if(Gph(GetDlgItem(wnd.handl, IDC_PASS_LIST), dims, &gph))
         {
             LINFO(logger, IDS_GRAPHICS_OBJECT_CREATED, dims.cx, dims.cy);
@@ -373,22 +350,18 @@ BOOL Standup(void)
     TextSet(wnd.handl, 0, L"%s %s", APP_TITLE, APP_VERSION);
     Center(wnd.handl, 0, NULL);
 
-    // load and set application icon
-    if(WindowIcon(IDI_PASSGEN, &wnd))
+    LINFO(logger, IDS_ICON_SET);
+
+    // stand up GDI graphics
+    if(SetupGDI())
     {
-        LINFO(logger, IDS_ICON_SET);
+        // configure the fields in the dialog
+        SetupDialog();
 
-        // stand up GDI graphics
-        if(SetupGDI())
-        {
-            // configure the fields in the dialog
-            SetupDialog();
-
-            // all is well, move on
-            GenPasswords(FALSE);
-            DrawPasswords(wnd.handl);
-            success = TRUE;
-        }
+        // all is well, move on
+        GenPasswords(FALSE);
+        DrawPasswords(wnd.handl);
+        success = TRUE;
     }
 
     LTRACE(logger, IDS_TRACE_EXIT, L"Standup()");
