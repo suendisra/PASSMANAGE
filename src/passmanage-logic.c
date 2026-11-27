@@ -279,13 +279,13 @@ void SetupDialog(void)
 
     // configure the listview control
     ListView(wnd.handl, IDC_MANAGE_LIST);
-    long cx = 500;
+    long cx = 150;
     ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Item", cx);
     ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Username", cx);
     ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Password", cx);
     ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Site", cx);
     ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Note", cx);
-    //ListViewRow(wnd.handl, IDC_MANAGE_LIST, L"Test", L"suendisra", L"abc123", L"www.sesamestreet.com", L"N/A");
+    ListViewRow(wnd.handl, IDC_MANAGE_LIST, L"Test", L"suendisra", L"abc123", L"www.sesamestreet.com", L"N/A");
 
     LTRACE(logger, IDS_TRACE_EXIT, L"SetupDialog()");
 }
