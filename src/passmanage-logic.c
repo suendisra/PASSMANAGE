@@ -60,13 +60,13 @@ BOOL Command(const HWND hwnd, const WPARAM wp, const LPARAM lp)
             DrawPasswords(hwnd);
             break;
 
-        case IDC_PASS_LIST:
+        case IDC_PASS_GEN_LIST:
             switch(HIWORD(wp))
             {
                 case STN_CLICKED:
                     // take mouse click and put it into perspective of the picture control
                     MouseScan(&mouse, NULL);
-                    ScreenToClient(GetDlgItem(hwnd, IDC_PASS_LIST), &mouse.click);
+                    ScreenToClient(GetDlgItem(hwnd, IDC_PASS_GEN_LIST), &mouse.click);
                     LINFO(logger, IDS_MOUSE_CLICK, mouse.click.x, mouse.click.y);
 
                     // pass along re-calculated click to function to copy over to clipboard
@@ -148,7 +148,7 @@ static BOOL DrawPassword(const QUAD cell, const INDEX index, void *userdata)
 /* draw the grid list of passwords */
 void DrawPasswords(const HWND hwnd)
 {
-    const HWND  plist = GetDlgItem(hwnd, IDC_PASS_LIST);
+    const HWND  plist = GetDlgItem(hwnd, IDC_PASS_GEN_LIST);
 
     LTRACE(logger, IDS_TRACE_ENTER, L"DrawPasswords()");
 
@@ -262,7 +262,7 @@ void SetupDialog(void)
     LTRACE(logger, IDS_TRACE_ENTER, L"SetupDialog()");
 
     // stretch out the bitmap display area
-    SendDlgItemMessage(wnd.handl, IDC_PASS_LIST, STM_SETIMAGE, IMAGE_BITMAP, (LPARAM)GphBmp(gph));
+    SendDlgItemMessage(wnd.handl, IDC_PASS_GEN_LIST, STM_SETIMAGE, IMAGE_BITMAP, (LPARAM)GphBmp(gph));
     LINFO(logger, IDS_PASS_LIST_IMAGE_SET);
 
     // apply spin control range of 1 - 50
@@ -276,16 +276,6 @@ void SetupDialog(void)
     // apply locking mechanism, if necessary
     ButtonCheck(wnd.handl, IDC_CHAR_LOCK, app.locked);
     Enable(wnd.handl, IDC_CHAR_SET, !app.locked);
-
-    // configure the listview control
-    ListView(wnd.handl, IDC_MANAGE_LIST);
-    long cx = 150;
-    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Item", cx);
-    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Username", cx);
-    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Password", cx);
-    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Site", cx);
-    ListViewColumn(wnd.handl, IDC_MANAGE_LIST, L"Note", cx);
-    ListViewRow(wnd.handl, IDC_MANAGE_LIST, L"Test", L"suendisra", L"abc123", L"www.sesamestreet.com", L"N/A");
 
     LTRACE(logger, IDS_TRACE_EXIT, L"SetupDialog()");
 }
@@ -301,11 +291,11 @@ BOOL SetupGDI(void)
     LTRACE(logger, IDS_TRACE_ENTER, L"SetupGDI()");
 
     // adjust dialog client dimensions for password list
-    if(Dims(wnd.handl, IDC_PASS_LIST, &dims, NULL))
+    if(Dims(wnd.handl, IDC_PASS_GEN_LIST, &dims, NULL))
     {
         // stand up the graphics
         Quad(0, 0, dims.cx, dims.cy, &dims);
-        if(Gph(GetDlgItem(wnd.handl, IDC_PASS_LIST), dims, &gph))
+        if(Gph(GetDlgItem(wnd.handl, IDC_PASS_GEN_LIST), dims, &gph))
         {
             LINFO(logger, IDS_GRAPHICS_OBJECT_CREATED, dims.cx, dims.cy);
 
