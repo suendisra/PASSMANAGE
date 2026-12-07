@@ -5,6 +5,8 @@
 #ifndef _PASSGEN_H_
 #define _PASSGEN_H_
 
+#include <net-sql.h>
+
 #include <gph-font.h>
 #include <gph-grid.h>
 #include <gph-pool.h>
@@ -15,7 +17,7 @@
 #include <util-std.h>
 #include <util-str.h>
 
-#include <win-lvc.h>
+#include <win-prompt.h>
 
 #include "resource.h"
 
@@ -29,10 +31,12 @@
 // bring in appropriate version of library
 #ifndef _DEBUG
 #pragma comment(lib, "GPH.lib")
+#pragma comment(lib, "NET.lib")
 #pragma comment(lib, "UTIL.lib")
 #pragma comment(lib, "WIN.lib")
 #else
 #pragma comment(lib, "GPHD.lib")
+#pragma comment(lib, "NETD.lib")
 #pragma comment(lib, "UTILD.lib")
 #pragma comment(lib, "WIND.lib")
 #endif
@@ -42,6 +46,13 @@ struct
     wchar_t bank[STR_XLARGE];
     ULONG   len;
     BOOL    locked;
+
+    struct
+    {
+        wchar_t inst[STR_MEDIUM];
+        wchar_t usr[STR_MEDIUM];
+        wchar_t pwd[STR_MEDIUM];
+    }sql;
 }app;
 
 WNDW    wnd;

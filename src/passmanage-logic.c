@@ -19,6 +19,10 @@
 #define PASS_SPIN_MIN           13
 #define PASS_SPIN_MAX           50
 
+#define SQL_CATALOG             L"PASSMAN"
+#define SQL_PROMPT_CONFIG       L"Please enter the SQL server instance name and associated username/password:"
+
+static SQL      sql = NULL;
 static GPH      gph = {0};
 static GRID     grid = {0};
 static MOUSE    mouse = {0};
@@ -27,6 +31,7 @@ static INDEX    font = -1;
 static wchar_t  list[PASS_COUNT][STR_NORM] = {0};
 
 // STATIC PROTOTYPES
+static void ConfigDB(const HWND hwnd);
 static void Defaults(void);
 static BOOL DrawPassword(const QUAD cell, const INDEX index, void *userdata);
 static void SetupDialog(void);
@@ -75,6 +80,10 @@ BOOL Command(const HWND hwnd, const WPARAM wp, const LPARAM lp)
             }
             break;
 
+        case IDC_CONFIG:
+            ConfigDB(hwnd);
+            break;
+
         default:
             handled = FALSE;
             break;
@@ -82,6 +91,24 @@ BOOL Command(const HWND hwnd, const WPARAM wp, const LPARAM lp)
 
     LTRACE(logger, IDS_TRACE_EXIT, L"Command()");
     return(handled);
+}
+
+/* attempt to establish connection to database */
+static void ConfigDB(const HWND hwnd)
+{
+    if(PromptSQL(hwnd, SQL_PROMPT_CONFIG, app.sql.inst, sizeof(app.sql.inst), NULL, 0, NULL, 0, app.sql.usr, sizeof(app.sql.usr), app.sql.pwd, sizeof(app.sql.pwd)) == RESULT_SUCCESS)
+    {
+        // build and configure the sql connection
+        if(Sql(hwnd, app.sql.inst, &sql))
+        {
+            SqlSource(sql, SQL_CATALOG, L"");
+            SqlConfig(sql, app.sql.usr, app.sql.pwd);
+            if(SqlConnect(sql, TRUE))
+            {
+                // enable dialog controls, grab user profile names
+            }
+        }
+    }
 }
 
 /* copy selected password to clipboard */
@@ -114,7 +141,7 @@ void CopyPassword(const POINT click)
 }
 
 /* set in the defaults for the app */
-void Defaults(void)
+static void Defaults(void)
 {
     LTRACE(logger, IDS_TRACE_ENTER, L"Defaults()");
 
@@ -235,7 +262,9 @@ BOOL Settings(const BOOL load)
             if(load)
             {
                 success = (FileRead(cf, &app, sizeof(app)) == sizeof(app));
+                // TODO - decrypt (have user password data at rest)
             }else{
+                // TODO - encrypt (have user password data at rest)
                 success = (FileWrite(cf, &app, sizeof(app)) == sizeof(app));
             }
 
@@ -255,7 +284,7 @@ BOOL Settings(const BOOL load)
 }
 
 /* configure dialog field controls */
-void SetupDialog(void)
+static void SetupDialog(void)
 {
     long        length = max(app.len, PASS_SPIN_MIN);
 
@@ -281,7 +310,7 @@ void SetupDialog(void)
 }
 
 /* helper function to initialize win32 graphics */
-BOOL SetupGDI(void)
+static BOOL SetupGDI(void)
 {
     QUAD    dims = {0};
     long    c = 0;
