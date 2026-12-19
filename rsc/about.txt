@@ -1,0 +1,11 @@
+WELCOME TO THE PASSMAN PROGRAM
+
+This program has two primary modalities of operation: generation and management of passwords.
+
+The tabs on the right enable you access to each of these modalities, as you have seen in finding your way to this this tab.
+
+- One mode is the Generate Tab, whose purpose is to create randomized computer-generated passwords for a user to select for use.
+
+- The other mode requires an input/output format (i.e. MSSQL Server, or locally-stored encrypted binary file), but will allow a user a way to access, manage, and groom one's passwords.
+
+Regardless the primary stop by to visit this About tab, we thank you for using our product!
